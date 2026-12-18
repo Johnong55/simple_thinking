@@ -1,8 +1,10 @@
 package com.dongian.app.ui.journal
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.dongian.app.data.local.PinnedWidgetQuote
 import com.dongian.app.data.local.UserPreferencesStore
 import com.dongian.app.data.repository.ContentRepository
 import com.dongian.app.data.repository.JournalRepository
@@ -11,6 +13,7 @@ import com.dongian.app.domain.model.PhilosophyItem
 import com.dongian.app.domain.model.SimplificationDrill
 import com.dongian.app.domain.model.ThemeMode
 import com.dongian.app.domain.model.UnknotEntry
+import com.dongian.app.widget.DailyLineWidget
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -22,7 +25,9 @@ data class JournalUiState(
     val unknots: List<UnknotEntry> = emptyList(),
     val savedPhilosophies: List<PhilosophyItem> = emptyList(),
     val savedDrills: List<SimplificationDrill> = emptyList(),
-    val themeMode: ThemeMode = ThemeMode.SYSTEM
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val anchorBoldEnabled: Boolean = true,
+    val pinnedWidgetQuote: PinnedWidgetQuote? = null
 )
 
 class JournalViewModel(
@@ -34,19 +39,27 @@ class JournalViewModel(
     private val allPhilosophies = contentRepository.getPhilosophies().associateBy { it.id }
     private val allDrills = contentRepository.getDrills().associateBy { it.id }
 
+    private val prefsFlow = combine(
+        preferencesStore.themeMode,
+        preferencesStore.anchorBoldEnabled,
+        preferencesStore.pinnedWidgetQuote
+    ) { theme, bold, pinned -> Triple(theme, bold, pinned) }
+
     val uiState: StateFlow<JournalUiState> = combine(
         journalRepository.observePracticeDayCount(),
         journalRepository.observeUnknots(),
         journalRepository.observeBookmarkedIds(BookmarkType.PHILOSOPHY),
         journalRepository.observeBookmarkedIds(BookmarkType.DRILL),
-        preferencesStore.themeMode
-    ) { days, unknots, savedPhilIds, savedDrillIds, themeMode ->
+        prefsFlow
+    ) { days, unknots, savedPhilIds, savedDrillIds, (themeMode, anchorBold, pinnedQuote) ->
         JournalUiState(
             practiceDays = days,
             unknots = unknots,
             savedPhilosophies = savedPhilIds.mapNotNull { allPhilosophies[it] },
             savedDrills = savedDrillIds.mapNotNull { allDrills[it] },
-            themeMode = themeMode
+            themeMode = themeMode,
+            anchorBoldEnabled = anchorBold,
+            pinnedWidgetQuote = pinnedQuote
         )
     }.stateIn(
         scope = viewModelScope,
@@ -81,6 +94,19 @@ class JournalViewModel(
     fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
             preferencesStore.setThemeMode(mode)
+        }
+    }
+
+    fun setAnchorBoldEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            preferencesStore.setAnchorBoldEnabled(enabled)
+        }
+    }
+
+    fun clearWidgetPin(context: Context) {
+        viewModelScope.launch {
+            preferencesStore.clearWidgetPin()
+            DailyLineWidget.refreshAll(context)
         }
     }
 

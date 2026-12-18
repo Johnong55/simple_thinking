@@ -1,6 +1,5 @@
 package com.dongian.app.ui.library
 
-import android.content.Intent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,10 +22,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -36,7 +37,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,17 +46,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dongian.app.domain.model.MentalModel
 import com.dongian.app.domain.model.PhilosophyItem
 import com.dongian.app.domain.model.SimplificationDrill
 import com.dongian.app.ui.components.PaperCard
+import com.dongian.app.ui.components.SwipeDrillFocusView
 import com.dongian.app.ui.components.TagPill
+import com.dongian.app.ui.components.TapStoryReaderView
+import com.dongian.app.ui.components.buildAnchorText
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,10 +72,12 @@ fun LibraryScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val haptic = LocalHapticFeedback.current
 
     var openedPhilosophy by remember { mutableStateOf<PhilosophyItem?>(null) }
     var openedMentalModel by remember { mutableStateOf<MentalModel?>(null) }
     var openedDrill by remember { mutableStateOf<SimplificationDrill?>(null) }
+    var tryTodayCheckedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
 
     Column(
         modifier = modifier
@@ -77,11 +85,43 @@ fun LibraryScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)) {
-            Text(
-                text = "Thư viện",
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.onBackground
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Thư viện",
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Button(
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (state.selectedTab == LibraryTab.STORIES) {
+                            openedPhilosophy = viewModel.randomPhilosophy()
+                        } else {
+                            openedDrill = viewModel.randomDrill()
+                        }
+                    },
+                    shape = RoundedCornerShape(999.dp),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Casino,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Bốc đại", style = MaterialTheme.typography.labelLarge)
+                }
+            }
+
             Spacer(modifier = Modifier.height(12.dp))
 
             // 2-tab pill switcher
@@ -107,9 +147,7 @@ fun LibraryScreen(
                                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
                                 ),
                                 color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier
-                                    .padding(vertical = 10.dp)
-                                    .wrapContentCenter()
+                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 8.dp)
                             )
                         }
                     }
@@ -170,7 +208,9 @@ fun LibraryScreen(
                     items(state.philosophies, key = { it.id }) { item ->
                         val isSaved = item.id in state.savedPhilosophyIds
                         PaperCard(
-                            modifier = Modifier.clickable { openedPhilosophy = item }
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(20.dp))
+                                .clickable { openedPhilosophy = item }
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -268,7 +308,7 @@ fun LibraryScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Tình huống đời thường (${state.drills.size})",
+                            text = "Tình huống quẹt thẻ (${state.drills.size})",
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -288,7 +328,9 @@ fun LibraryScreen(
                     items(state.drills, key = { it.id }) { drill ->
                         val isSaved = drill.id in state.savedDrillIds
                         PaperCard(
-                            modifier = Modifier.clickable { openedDrill = drill }
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(20.dp))
+                                .clickable { openedDrill = drill }
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
@@ -334,92 +376,64 @@ fun LibraryScreen(
         }
     }
 
+    // Full-screen Tap-to-Reveal Story Reader when opening any Story from Library
     openedPhilosophy?.let { item ->
-        val isSaved = item.id in state.savedPhilosophyIds
-        ModalBottomSheet(
+        Dialog(
             onDismissRequest = { openedPhilosophy = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = MaterialTheme.colorScheme.surface
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TagPill(
-                        text = item.tag,
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                    )
-                    Text(
-                        text = item.origin,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(item.title, style = MaterialTheme.typography.headlineSmall)
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(item.story, style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(14.dp))
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.6f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text(
-                            "Một câu đáng nhớ",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onTertiaryContainer
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text("“${item.takeaway}”", style = MaterialTheme.typography.titleMedium)
+            TapStoryReaderView(
+                item = item,
+                anchorBoldEnabled = state.anchorBoldEnabled,
+                isBookmarked = item.id in state.savedPhilosophyIds,
+                isPinnedToWidget = state.pinnedWidgetQuote?.line == item.takeaway,
+                tryTodayChecked = item.id in tryTodayCheckedIds,
+                onToggleAnchorBold = viewModel::toggleAnchorBold,
+                onToggleBookmark = { viewModel.togglePhilosophyBookmark(item.id) },
+                onToggleTryToday = {
+                    tryTodayCheckedIds = if (item.id in tryTodayCheckedIds) {
+                        tryTodayCheckedIds - item.id
+                    } else {
+                        tryTodayCheckedIds + item.id
                     }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    "Thử làm xem: ${item.tryToday}",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = { viewModel.togglePhilosophyBookmark(item.id) }) {
-                        Icon(
-                            if (isSaved) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (isSaved) "Đã lưu" else "Lưu")
-                    }
-                    TextButton(onClick = {
-                        val intent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, "${item.title}\n\n${item.story}\n\n— ${item.takeaway}")
-                        }
-                        context.startActivity(Intent.createChooser(intent, "Chia sẻ"))
-                    }) {
-                        Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text("Chia sẻ")
-                    }
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-            }
+                },
+                onPinToWidget = { title, line -> viewModel.pinToWidget(context, title, line) },
+                onNextStory = { openedPhilosophy = viewModel.randomPhilosophy() },
+                onClose = { openedPhilosophy = null }
+            )
         }
     }
 
+    // Full-screen Swipe Drill Focus View when opening any Drill from Library
+    openedDrill?.let { drill ->
+        Dialog(
+            onDismissRequest = { openedDrill = null },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false
+            )
+        ) {
+            SwipeDrillFocusView(
+                drill = drill,
+                mentalModel = viewModel.mentalModelById(drill.mentalModelId),
+                anchorBoldEnabled = state.anchorBoldEnabled,
+                isBookmarked = drill.id in state.savedDrillIds,
+                isCompleted = false,
+                isPinnedToWidget = state.pinnedWidgetQuote?.line == drill.oneLineTakeaway,
+                onToggleAnchorBold = viewModel::toggleAnchorBold,
+                onToggleBookmark = { viewModel.toggleDrillBookmark(drill.id) },
+                onPinToWidget = { title, line -> viewModel.pinToWidget(context, title, line) },
+                onComplete = { note -> viewModel.recordDrillDone(drill.id, note) },
+                onNextDrill = { openedDrill = viewModel.randomDrill() },
+                onClose = { openedDrill = null }
+            )
+        }
+    }
+
+    // Mental model quick reference sheet
     openedMentalModel?.let { model ->
         ModalBottomSheet(
             onDismissRequest = { openedMentalModel = null },
@@ -440,11 +454,14 @@ fun LibraryScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Text(model.shortDesc, style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    text = buildAnchorText(model.shortDesc, state.anchorBoldEnabled),
+                    style = MaterialTheme.typography.bodyLarge
+                )
                 Spacer(modifier = Modifier.height(14.dp))
-                DetailSection("Ví dụ ngoài đời", model.everydayExample)
+                DetailSection("Ví dụ ngoài đời", model.everydayExample, state.anchorBoldEnabled)
                 Spacer(modifier = Modifier.height(12.dp))
-                DetailSection("Dùng lúc nào?", model.whenToUse)
+                DetailSection("Dùng lúc nào?", model.whenToUse, state.anchorBoldEnabled)
                 Spacer(modifier = Modifier.height(12.dp))
                 Surface(
                     shape = RoundedCornerShape(14.dp),
@@ -465,75 +482,10 @@ fun LibraryScreen(
             }
         }
     }
-
-    openedDrill?.let { drill ->
-        val isSaved = drill.id in state.savedDrillIds
-        val model = viewModel.mentalModelById(drill.mentalModelId)
-        ModalBottomSheet(
-            onDismissRequest = { openedDrill = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = MaterialTheme.colorScheme.surface
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-            ) {
-                TagPill(text = drill.category)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(drill.title, style = MaterialTheme.typography.headlineSmall)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(drill.messyScenario, style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(14.dp))
-                DetailSection("Nghĩ thoáng hơn", drill.simpleEssence)
-                Spacer(modifier = Modifier.height(10.dp))
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Text("“${drill.oneLineTakeaway}”", style = MaterialTheme.typography.titleMedium)
-                        Spacer(modifier = Modifier.height(6.dp))
-                        Text(
-                            drill.gentleHumorNote,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontStyle = FontStyle.Italic),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-                model?.let {
-                    Spacer(modifier = Modifier.height(10.dp))
-                    TagPill(
-                        text = "Mẹo: ${it.title}",
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        contentColor = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                Spacer(modifier = Modifier.height(12.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End
-                ) {
-                    TextButton(onClick = { viewModel.toggleDrillBookmark(drill.id) }) {
-                        Icon(
-                            if (isSaved) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(if (isSaved) "Đã lưu" else "Lưu")
-                    }
-                }
-                Spacer(modifier = Modifier.height(24.dp))
-            }
-        }
-    }
 }
 
 @Composable
-private fun DetailSection(title: String, body: String) {
+private fun DetailSection(title: String, body: String, anchorBold: Boolean) {
     Text(
         text = title,
         style = MaterialTheme.typography.labelMedium,
@@ -541,7 +493,7 @@ private fun DetailSection(title: String, body: String) {
     )
     Spacer(modifier = Modifier.height(4.dp))
     Text(
-        text = body,
+        text = buildAnchorText(body, anchorBold),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurface
     )
@@ -564,5 +516,3 @@ private fun EmptySearchNotice(message: String) {
         )
     }
 }
-
-private fun Modifier.wrapContentCenter(): Modifier = this.padding(horizontal = 8.dp)

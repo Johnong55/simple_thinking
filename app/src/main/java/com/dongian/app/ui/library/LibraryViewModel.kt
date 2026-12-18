@@ -1,14 +1,18 @@
 package com.dongian.app.ui.library
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.dongian.app.data.local.PinnedWidgetQuote
+import com.dongian.app.data.local.UserPreferencesStore
 import com.dongian.app.data.repository.ContentRepository
 import com.dongian.app.data.repository.JournalRepository
 import com.dongian.app.domain.model.BookmarkType
 import com.dongian.app.domain.model.MentalModel
 import com.dongian.app.domain.model.PhilosophyItem
 import com.dongian.app.domain.model.SimplificationDrill
+import com.dongian.app.widget.DailyLineWidget
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -32,12 +36,15 @@ data class LibraryUiState(
     val mentalModels: List<MentalModel> = emptyList(),
     val drills: List<SimplificationDrill> = emptyList(),
     val savedPhilosophyIds: Set<String> = emptySet(),
-    val savedDrillIds: Set<String> = emptySet()
+    val savedDrillIds: Set<String> = emptySet(),
+    val anchorBoldEnabled: Boolean = true,
+    val pinnedWidgetQuote: PinnedWidgetQuote? = null
 )
 
 class LibraryViewModel(
     private val contentRepository: ContentRepository,
-    private val journalRepository: JournalRepository
+    private val journalRepository: JournalRepository,
+    private val preferencesStore: UserPreferencesStore
 ) : ViewModel() {
 
     private data class FilterState(
@@ -57,8 +64,10 @@ class LibraryViewModel(
     val uiState: StateFlow<LibraryUiState> = combine(
         filterState,
         journalRepository.observeBookmarkedIds(BookmarkType.PHILOSOPHY),
-        journalRepository.observeBookmarkedIds(BookmarkType.DRILL)
-    ) { filter, savedPhil, savedDrill ->
+        journalRepository.observeBookmarkedIds(BookmarkType.DRILL),
+        preferencesStore.anchorBoldEnabled,
+        preferencesStore.pinnedWidgetQuote
+    ) { filter, savedPhil, savedDrill, anchorBold, pinned ->
         val q = filter.query.trim().lowercase()
 
         val filteredStories = allPhilosophies.filter { item ->
@@ -98,7 +107,9 @@ class LibraryViewModel(
             mentalModels = filteredModels,
             drills = filteredDrills,
             savedPhilosophyIds = savedPhil,
-            savedDrillIds = savedDrill
+            savedDrillIds = savedDrill,
+            anchorBoldEnabled = anchorBold,
+            pinnedWidgetQuote = pinned
         )
     }.stateIn(
         scope = viewModelScope,
@@ -139,16 +150,41 @@ class LibraryViewModel(
         }
     }
 
+    fun recordDrillDone(drillId: String, summary: String) {
+        viewModelScope.launch {
+            journalRepository.recordDrillCompletion(drillId, summary)
+        }
+    }
+
+    fun toggleAnchorBold() {
+        val next = !uiState.value.anchorBoldEnabled
+        viewModelScope.launch {
+            preferencesStore.setAnchorBoldEnabled(next)
+        }
+    }
+
+    fun pinToWidget(context: Context, title: String, line: String) {
+        viewModelScope.launch {
+            preferencesStore.pinToWidget(title, line)
+            DailyLineWidget.refreshAll(context)
+        }
+    }
+
+    fun randomPhilosophy(): PhilosophyItem? = allPhilosophies.randomOrNull()
+
+    fun randomDrill(): SimplificationDrill? = allDrills.randomOrNull()
+
     fun mentalModelById(id: String): MentalModel? = contentRepository.getMentalModelById(id)
 
     companion object {
         fun factory(
             contentRepository: ContentRepository,
-            journalRepository: JournalRepository
+            journalRepository: JournalRepository,
+            preferencesStore: UserPreferencesStore
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return LibraryViewModel(contentRepository, journalRepository) as T
+                return LibraryViewModel(contentRepository, journalRepository, preferencesStore) as T
             }
         }
     }

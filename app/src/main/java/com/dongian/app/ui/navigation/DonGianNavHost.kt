@@ -60,13 +60,21 @@ fun DonGianNavHost(
     val currentRoute = backStackEntry?.destination?.route
 
     val todayViewModel: TodayViewModel = viewModel(
-        factory = TodayViewModel.factory(container.contentRepository, container.journalRepository)
+        factory = TodayViewModel.factory(
+            container.contentRepository,
+            container.journalRepository,
+            container.preferencesStore
+        )
     )
     val unknotViewModel: UnknotViewModel = viewModel(
         factory = UnknotViewModel.factory(container.journalRepository)
     )
     val libraryViewModel: LibraryViewModel = viewModel(
-        factory = LibraryViewModel.factory(container.contentRepository, container.journalRepository)
+        factory = LibraryViewModel.factory(
+            container.contentRepository,
+            container.journalRepository,
+            container.preferencesStore
+        )
     )
     val journalViewModel: JournalViewModel = viewModel(
         factory = JournalViewModel.factory(
