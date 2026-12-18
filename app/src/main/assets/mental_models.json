@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mm_simple_first",
+    "title": "Nghĩ đơn giản trước đã",
+    "aka": "Dao cạo Occam",
+    "shortDesc": "Khi có nhiều cách giải thích cho cùng một chuyện, cách bình thường và ít vòng vo nhất thường đúng nhất.",
+    "everydayExample": "Bạn nhắn tin mà đồng nghiệp chưa trả lời cả tiếng. Khả năng cao là họ đang bận họp hoặc quên cầm điện thoại, chứ không phải họ đang ghét bạn hay chuẩn bị nói xấu bạn đâu.",
+    "whenToUse": "Lúc đầu bắt đầu dựng nguyên bộ phim dài tập từ một chi tiết cỏn con.",
+    "quickQuestion": "Cách giải thích bình thường nhất, ít kịch tính nhất cho chuyện này là gì?"
+  },
+  {
+    "id": "mm_from_scratch",
+    "title": "Hỏi lại từ đầu",
+    "aka": "Nghĩ từ gốc",
+    "shortDesc": "Đừng vội làm theo thói quen hay nghe người ta bảo phải thế. Thử hỏi: rốt cuộc cái mình thực sự cần là gì?",
+    "everydayExample": "Định vay tiền mua xe mới cho bằng bạn bè. Hỏi lại từ đầu: mình cần xe để đi làm khỏi ướt mưa hay để hàng xóm khen? Nếu để khỏi ướt mưa, chiếc xe cũ bền bỉ đã làm rất tốt rồi.",
+    "whenToUse": "Lúc thấy chuyện gì đó quá tốn kém, rắc rối mà ai cũng làm theo kiểu cũ.",
+    "quickQuestion": "Bỏ qua chuyện người khác làm sao, thực ra mình đang cần giải quyết đúng việc gì?"
+  },
+  {
+    "id": "mm_my_business",
+    "title": "Chuyện mình thì lo, không phải thì bỏ",
+    "aka": "Phân rõ phần mình kiểm soát được",
+    "shortDesc": "Một nửa mệt mỏi trong đời tới từ việc cố sửa những thứ không nằm trong tay mình: thời tiết, quá khứ, và suy nghĩ của người khác.",
+    "everydayExample": "Mình chuẩn bị bài thuyết trình thật kỹ — đó là việc của mình. Sếp hôm đó khó ở vì kẹt xe nên mặt hơi cau có — đó là việc của sếp.",
+    "whenToUse": "Lúc thấy bực dọc hoặc lo lắng mãi một chuyện mà nghĩ thêm cũng không đổi được gì.",
+    "quickQuestion": "Trong chuyện này, đúng phần nào mình tự làm được ngay?"
+  },
+  {
+    "id": "mm_subtract",
+    "title": "Bỏ bớt thay vì ôm thêm",
+    "aka": "Nghĩ theo phép trừ",
+    "shortDesc": "Muốn đời dễ thở hơn, bỏ đi một thói quen dở thường có ích hơn là cố nhồi thêm ba thói quen tốt.",
+    "everydayExample": "Thay vì mua đủ loại thuốc bổ để đỡ mệt buổi sáng, thử bỏ thói quen cầm điện thoại tới 1 giờ sáng trước đã.",
+    "whenToUse": "Lúc thấy quá tải, lịch dày đặc mà càng cố thêm càng rối.",
+    "quickQuestion": "Có thứ gì mình chỉ cần dừng lại là chuyện này nhẹ đi một nửa không?"
+  },
+  {
+    "id": "mm_reverse",
+    "title": "Nghĩ ngược xem sao",
+    "aka": "Lật ngược vấn đề",
+    "shortDesc": "Nhiều khi không biết làm sao để thành công, nhưng lại biết rất rõ làm sao để hỏng bét. Cứ tránh mấy cái hỏng đó trước là đã thắng lớn rồi.",
+    "everydayExample": "Không biết làm sao để giữ hòa khí trong nhà? Nghĩ ngược: muốn cãi nhau to thì cứ cắt lời, lôi chuyện cũ ra nói và chê bai lúc đang đói. Tránh đúng 3 cái đó tự nhiên nhà êm.",
+    "whenToUse": "Lúc bí ý tưởng hoặc không biết nên bắt đầu từ đâu.",
+    "quickQuestion": "Làm cách nào thì chuyện này chắc chắn hư bột hư đường? Né nó ra trước."
+  },
+  {
+    "id": "mm_time_zoom",
+    "title": "Để 1 năm sau nhìn lại",
+    "aka": "10 phút – 10 tháng – 10 năm",
+    "shortDesc": "Chuyện đang làm mình nóng mặt ngay lúc này, phóng xa ra 1 năm nữa thường nhỏ xíu tới mức chính mình cũng bật cười.",
+    "everydayExample": "Lỡ trượt chân vấp nhẹ trước quán cà phê, lúc đó chỉ muốn độn thổ. Tuần sau chẳng ai nhớ, tháng sau kể lại còn thấy buồn cười.",
+    "whenToUse": "Lúc đang xấu hổ, nóng giận hoặc phân vân một quyết định dễ làm theo cảm xúc.",
+    "quickQuestion": "10 phút nữa, 10 tháng nữa, rồi 10 năm nữa chuyện này còn đáng để mình bận tâm không?"
+  },
+  {
+    "id": "mm_not_malice",
+    "title": "Chắc người ta không cố ý đâu",
+    "aka": "Dao cạo Hanlon",
+    "shortDesc": "Phần lớn mấy pha làm mình phật ý đến từ việc người ta đang vội, quên, hoặc vô tư quá đà, hiếm khi họ rảnh tới mức tính kế hại mình.",
+    "everydayExample": "Bạn cùng phòng quên rửa cái chén không phải vì coi thường bạn, nhiều khi họ vừa ăn vừa nghe điện thoại rồi quên béng đi mất.",
+    "whenToUse": "Lúc chuẩn bị nổi quạu vì hành động vô tâm của ai đó.",
+    "quickQuestion": "Liệu người ta chỉ đang bận, mệt hoặc đãng trí thôi chứ không hề có ác ý không?"
+  },
+  {
+    "id": "mm_main_thing",
+    "title": "Làm việc chính thôi",
+    "aka": "Quy tắc 80/20",
+    "shortDesc": "Trong 10 việc trước mắt, thường chỉ có 1 hoặc 2 việc thực sự tạo ra kết quả. Mấy việc còn lại chỉ tạo cảm giác mình đang bận.",
+    "everydayExample": "Ngồi chọn font chữ, chỉnh màu cho file báo cáo hết 2 tiếng, trong khi cái sếp cần nhất là 3 con số chốt ở trang đầu.",
+    "whenToUse": "Lúc danh sách việc dài dằng dặc mà thời gian thì có hạn.",
+    "quickQuestion": "Nếu hôm nay chỉ được làm đúng MỘT việc để mọi thứ tiến lên, đó là việc nào?"
+  },
+  {
+    "id": "mm_check_reality",
+    "title": "Xem tận mắt, đừng đoán",
+    "aka": "Thực tế khác với hình dung trong đầu",
+    "shortDesc": "Cái mình lo thường là phiên bản mình tự vẽ trong đầu. Hỏi thẳng một câu hoặc thử làm một bước nhỏ sẽ rõ hơn ngồi đoán cả tuần.",
+    "everydayExample": "Sợ hỏi tăng lương sẽ bị mắng nên ngại suốt nửa năm. Hỏi thẳng sếp xem cần đạt gì để tăng lương, hóa ra sếp còn khen mình chủ động.",
+    "whenToUse": "Lúc cứ chần chừ, lo sợ vì thiếu thông tin.",
+    "quickQuestion": "Mình đã hỏi thẳng hoặc kiểm tra thử chưa, hay mới chỉ đang đoán mò?"
+  },
+  {
+    "id": "mm_beginner",
+    "title": "Cứ coi như mình chưa biết gì",
+    "aka": "Tâm thế người mới",
+    "shortDesc": "Khi tưởng mình biết rành rồi, mình hay đóng tai không nghe nữa. Giữ chút tò mò như người mới học giúp đỡ bảo thủ và học được khối thứ hay.",
+    "everydayExample": "Nghe đàn em đề xuất cách làm mới, thay vì phán ngay 'làm vậy không được đâu', thử hỏi 'em nghĩ sao về cách đó, kể anh nghe thử'.",
+    "whenToUse": "Lúc cãi nhau đúng sai hoặc thấy mình bắt đầu chán nản, cũ kỹ với công việc quen thuộc.",
+    "quickQuestion": "Nếu mình là người ngoài mới nhìn vào chuyện này lần đầu, mình sẽ thấy điều gì khác?"
+  }
+]

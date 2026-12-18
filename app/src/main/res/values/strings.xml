@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Đơn Giản</string>
+    <string name="widget_name">Đơn Giản — Câu hay hôm nay</string>
+    <string name="widget_description">Hiện một câu ngắn gọn cho ngày hôm nay trên màn hình chính.</string>
+</resources>

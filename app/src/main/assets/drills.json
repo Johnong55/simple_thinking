@@ -1,0 +1,482 @@
+[
+  {
+    "id": "drill_01",
+    "title": "Sếp nhắn đúng hai chữ 'Ok'",
+    "category": "Công việc",
+    "messyScenario": "Bạn gửi bản báo cáo tâm huyết cho sếp. Hai tiếng sau sếp trả lời gọn lỏn: 'Ok', không icon, không chấm phẩy. Cả buổi chiều bạn mất tập trung, ngồi đọc lại từng dòng xem mình có viết gì sai hay sếp đang bực mình không.",
+    "statements": [
+      { "text": "Sếp đã đọc và trả lời 'Ok'.", "isFact": true },
+      { "text": "Sếp đang bực và chê bài làm sơ sài.", "isFact": false },
+      { "text": "Sếp không thả icon hay viết thêm lời nào.", "isFact": true },
+      { "text": "Kỳ đánh giá tới chắc mình bị trừ điểm.", "isFact": false }
+    ],
+    "mentalModelId": "mm_simple_first",
+    "simpleEssence": "Sếp đã nhận được file và xác nhận xong. Chấm hết.",
+    "oneLineTakeaway": "Một chữ 'Ok' thường chỉ có nghĩa là 'Ok', không phải mật mã.",
+    "gentleHumorNote": "Chừng nào sếp gõ 'Em lên phòng anh nói chuyện chút' thì lúc đó lo cũng chưa muộn."
+  },
+  {
+    "id": "drill_02",
+    "title": "Muốn đổi đời trong một cuối tuần",
+    "category": "Thói quen",
+    "messyScenario": "Tối Chủ nhật cao hứng, bạn lập kế hoạch từ mai dậy 5h30 chạy bộ, học tiếng Anh 1 tiếng, đọc 30 trang sách, tự nấu ăn và không đụng điện thoại. Thứ Hai ngủ quên tới 7h, thế là chán luôn, bỏ sạch cả tuần.",
+    "statements": [
+      { "text": "Bạn đặt cùng lúc 5 thói quen mới.", "isFact": true },
+      { "text": "Mình là đứa thiếu ý chí, làm gì cũng bỏ dở.", "isFact": false },
+      { "text": "Sáng thứ Hai bạn dậy muộn hơn kế hoạch.", "isFact": true },
+      { "text": "Không làm được từ 5h30 sáng thì coi như hỏng cả ngày.", "isFact": false }
+    ],
+    "mentalModelId": "mm_main_thing",
+    "simpleEssence": "Ôm quá nhiều thứ một lúc làm mình ngộp. Chọn đúng 1 việc nhỏ nhất rồi làm đều thôi.",
+    "oneLineTakeaway": "Làm 10 phút mỗi ngày còn hơn lên kế hoạch 2 tiếng rồi để đó.",
+    "gentleHumorNote": "Đổi cả cuộc đời trong một tuần nghe hơi giống định ăn hết nồi lẩu trong một đũa."
+  },
+  {
+    "id": "drill_03",
+    "title": "Lỡ nói hớ một câu trong cuộc họp",
+    "category": "Giao tiếp",
+    "messyScenario": "Trong buổi họp nhóm, bạn lỡ phát biểu một ý hơi ngớ ngẩn, vài người hơi khựng lại rồi chuyển sang chủ đề khác. Tới 11 giờ đêm nằm trên giường, bạn vẫn nhớ lại cảnh đó và thấy nóng hết cả mặt.",
+    "statements": [
+      { "text": "Bạn đã nói một ý chưa khớp với buổi họp.", "isFact": true },
+      { "text": "Cả công ty giờ đang coi mình là người kém cỏi.", "isFact": false },
+      { "text": "Mọi người đã nhanh chóng chuyển sang phần khác.", "isFact": true },
+      { "text": "Ai cũng đang nhớ kỹ câu nói hớ đó của mình.", "isFact": false }
+    ],
+    "mentalModelId": "mm_time_zoom",
+    "simpleEssence": "Bạn nói một câu chưa hay, chuyện đã qua. Người khác đang bận lo việc của chính họ rồi.",
+    "oneLineTakeaway": "Ít ai nhớ lỗi nhỏ của bạn lâu bằng chính bạn.",
+    "gentleHumorNote": "Thử nhớ xem tuần trước đồng nghiệp của bạn có nói hớ câu nào không? Không nhớ nổi đúng không?"
+  },
+  {
+    "id": "drill_04",
+    "title": "Nhìn bạn bè mua nhà, đổi xe",
+    "category": "So sánh",
+    "messyScenario": "Lướt Facebook thấy đứa bạn đại học khoe vừa nhận chìa khóa căn hộ mới, đứa khác đi du lịch châu Âu. Bạn đóng app lại, tự dưng thấy cuộc sống mình nhạt nhẽo và tụt hậu hẳn.",
+    "statements": [
+      { "text": "Bạn bè vừa đăng hình những cột mốc vui của họ.", "isFact": true },
+      { "text": "Cuộc đời mình đang thất bại toàn tập.", "isFact": false },
+      { "text": "Mình chỉ thấy phần đẹp nhất họ chọn đăng lên mạng.", "isFact": true },
+      { "text": "Bằng tuổi này mà chưa có nhà xe là thua người ta rồi.", "isFact": false }
+    ],
+    "mentalModelId": "mm_check_reality",
+    "simpleEssence": "Mỗi người xuất phát điểm khác nhau, chọn lối đi khác nhau. Đừng lấy đoạn highlight của người khác so với ngày bình thường của mình.",
+    "oneLineTakeaway": "Mừng cho bạn là đủ, không cần lấy thước của họ đo đời mình.",
+    "gentleHumorNote": "Ít ai chụp ảnh hóa đơn trả góp hay đêm mất ngủ đăng lên Facebook lắm."
+  },
+  {
+    "id": "drill_05",
+    "title": "Ngại từ chối lời nhờ vả",
+    "category": "Mối quan hệ",
+    "messyScenario": "Cuối tuần bạn đã mệt nhoài, chỉ muốn ngủ bù. Một người quen nhắn nhờ làm hộ việc khá mất thời gian. Bạn không muốn làm nhưng sợ từ chối người ta sẽ giận, nên đắn đo cả tiếng chưa dám nhắn lại.",
+    "statements": [
+      { "text": "Bạn đang mệt và cần nghỉ cuối tuần.", "isFact": true },
+      { "text": "Từ chối một lần là mất luôn tình cảm.", "isFact": false },
+      { "text": "Người quen đang nhờ một việc không gấp sống chết.", "isFact": true },
+      { "text": "Người tốt thì không bao giờ được nói 'không'.", "isFact": false }
+    ],
+    "mentalModelId": "mm_my_business",
+    "simpleEssence": "Bạn có quyền từ chối lịch sự khi không đủ sức. Cảm xúc của họ sau đó là việc của họ.",
+    "oneLineTakeaway": "Từ chối thẳng mà tử tế còn tốt hơn nhận bừa rồi ấm ức.",
+    "gentleHumorNote": "Cứ nhắn: 'Cuối tuần này mình kẹt việc nghỉ ngơi rồi, hẹn bạn dịp khác nhé!' — ngắn gọn, khỏi viện cớ bị đau bụng."
+  },
+  {
+    "id": "drill_06",
+    "title": "Danh sách việc dài dằng dặc nên... nằm lướt điện thoại",
+    "category": "Công việc",
+    "messyScenario": "Nhìn ghi chú có 14 đầu việc cần làm. Thấy việc nào cũng mệt, không biết bắt đầu từ đâu, thế là bạn mở điện thoại xem clip giải trí 5 phút rồi ngoảnh lại đã trôi mất 2 tiếng.",
+    "statements": [
+      { "text": "Hiện tại có nhiều việc đang chờ làm.", "isFact": true },
+      { "text": "Phải giải quyết hết cả 14 việc hôm nay mới được.", "isFact": false },
+      { "text": "Nhìn danh sách dài làm bạn ngại bắt đầu.", "isFact": true },
+      { "text": "Chờ khi nào có hứng hẳn rồi làm mới hiệu quả.", "isFact": false }
+    ],
+    "mentalModelId": "mm_main_thing",
+    "simpleEssence": "Cất danh sách 14 việc đi. Chọn đúng 1 việc tốn dưới 10 phút và làm ngay.",
+    "oneLineTakeaway": "Hết ngợp không đến từ việc nghĩ kỹ hơn, mà từ việc gạch bỏ được dòng đầu tiên.",
+    "gentleHumorNote": "Não mình lạ lắm: nhìn 14 việc thì tê liệt, nhưng lỡ làm xong 1 việc bé xíu lại tự nhiên có đà làm tiếp."
+  },
+  {
+    "id": "drill_07",
+    "title": "Cãi nhau với người nhà vì chuyện cỏn con",
+    "category": "Gia đình",
+    "messyScenario": "Mẹ nhắc bạn mặc thêm áo hoặc ăn uống đàng hoàng. Đang sẵn bực chuyện ở công ty, bạn gắt lại mấy câu, thế là bữa cơm im phăng phắc, ai cũng nặng nề.",
+    "statements": [
+      { "text": "Bạn đang mang sẵn bực bội từ chỗ làm về nhà.", "isFact": true },
+      { "text": "Mẹ lúc nào cũng thích kiểm soát và chê bai mình.", "isFact": false },
+      { "text": "Mẹ hỏi thăm vì lo theo cách quen thuộc của người lớn.", "isFact": true },
+      { "text": "Mình phải phân tích cho rõ đúng sai mới yên được.", "isFact": false }
+    ],
+    "mentalModelId": "mm_not_malice",
+    "simpleEssence": "Mẹ lo theo cách hơi vụng, còn bạn đang mệt nên phản ứng gắt. Xin lỗi một câu nhẹ nhàng là xong.",
+    "oneLineTakeaway": "Thắng một cuộc cãi vã với người thương thường chẳng vui gì cả.",
+    "gentleHumorNote": "Gắp cho mẹ miếng đồ ăn rồi bảo 'Nãy con hơi mệt nên nói lớn tiếng, mẹ đừng giận' — xong phim trong 5 giây."
+  },
+  {
+    "id": "drill_08",
+    "title": "Săn đồ giảm giá xong lại thấy tiếc tiền",
+    "category": "Tiền bạc",
+    "messyScenario": "Thấy món đồ gia dụng giảm giá 50% chỉ còn 2 tiếng, bạn bấm mua vội vì sợ lỡ kèo. Giao tới nơi mới nhận ra nhà đã có đồ dùng được rồi, đành cất góc tủ và tự trách mình tiêu xài hoang phí.",
+    "statements": [
+      { "text": "Bạn mua món đồ vì thấy giảm giá gấp.", "isFact": true },
+      { "text": "Không mua lúc giảm 50% là mất lời nửa số tiền.", "isFact": false },
+      { "text": "Hiện tại món đồ đó chưa thật sự cần dùng.", "isFact": true },
+      { "text": "Mình chẳng bao giờ quản lý tiền nổi đâu.", "isFact": false }
+    ],
+    "mentalModelId": "mm_from_scratch",
+    "simpleEssence": "Một món đồ không cần thì giảm 50% vẫn là tốn thêm 50%, không phải tiết kiệm.",
+    "oneLineTakeaway": "Cứ bỏ vào giỏ để đó 2 ngày, 90% cơn thèm mua sẽ tự bay màu.",
+    "gentleHumorNote": "Khuyến mãi kiểu 'cơ hội duy nhất năm nay' tháng nào cũng quay lại ít nhất hai lần."
+  },
+  {
+    "id": "drill_09",
+    "title": "Đi ăn một mình thấy cứ ngài ngại",
+    "category": "Cảm xúc",
+    "messyScenario": "Thèm ăn tô bún bò ngon ở quán quen nhưng không rủ được ai đi cùng. Nghĩ cảnh ngồi một mình giữa mấy bàn đi theo nhóm sợ người ta nhìn rồi thấy mình cô đơn, bạn đành đặt đại hộp cơm về nhà.",
+    "statements": [
+      { "text": "Bạn muốn ăn bún bò và hiện đang đi một mình.", "isFact": true },
+      { "text": "Cả quán sẽ nhìn chằm chằm và bàn tán về mình.", "isFact": false },
+      { "text": "Khách trong quán chủ yếu tập trung ăn và nói chuyện với bàn của họ.", "isFact": true },
+      { "text": "Đi ăn một mình là chuyện gì đó đáng xấu hổ.", "isFact": false }
+    ],
+    "mentalModelId": "mm_check_reality",
+    "simpleEssence": "Chẳng ai rảnh để ý bàn bên cạnh đi mấy người. Bạn đói thì cứ vào ăn tô bún nóng cho ngon.",
+    "oneLineTakeaway": "Đi một mình được chọn đúng món mình thích, không phải chờ ai, sướng gần chết.",
+    "gentleHumorNote": "Người ta đang bận lo xem tô bún của mình có nhiều thịt không chứ ai rảnh chấm điểm bạn."
+  },
+  {
+    "id": "drill_10",
+    "title": "Tin nhắn gửi bạn thân bị 'đã xem' rồi im luôn",
+    "category": "Mối quan hệ",
+    "messyScenario": "Bạn kể cho đứa bạn thân một chuyện khá vui. Nó hiện 'Đã xem' từ trưa tới tối không thấy hồi âm. Bạn bắt đầu nghĩ hay gần đây mình nói chuyện nhạt nhẽo, nó không muốn chơi với mình nữa.",
+    "statements": [
+      { "text": "Bạn thân đã mở tin nhắn nhưng chưa trả lời.", "isFact": true },
+      { "text": "Nó cố tình bơ vì không còn quý mình nữa.", "isFact": false },
+      { "text": "Nhiều lúc chính mình cũng đọc tin xong bị việc khác kéo đi rồi quên rep.", "isFact": true },
+      { "text": "Tình bạn này sắp rạn nứt tới nơi rồi.", "isFact": false }
+    ],
+    "mentalModelId": "mm_not_malice",
+    "simpleEssence": "Nó đọc lúc đang dở tay rồi quên trả lời thôi. Đừng dựng kịch bản buồn.",
+    "oneLineTakeaway": "Đã xem không rep là căn bệnh phổ biến của người lớn bận rộn, không phải dấu hiệu hết thương.",
+    "gentleHumorNote": "Chắc nó đã trả lời rất nhiệt tình... trong đầu nó, rồi tưởng mình bấm gửi rồi."
+  },
+  {
+    "id": "drill_11",
+    "title": "Ngần ngại mãi chuyện nên nhảy việc hay ở lại",
+    "category": "Công việc",
+    "messyScenario": "Công việc hiện tại lương đủ sống nhưng hơi chán. Bạn cứ nghĩ qua nghĩ lại chuyện nghỉ việc suốt mấy tháng: ở lại thì sợ phí tuổi trẻ, đi thì sợ chỗ mới áp lực hơn, cuối cùng ngày nào đi làm cũng ủ rũ.",
+    "statements": [
+      { "text": "Bạn đang chưa hài lòng với công việc hiện tại.", "isFact": true },
+      { "text": "Phải chọn đúng 100% một phát ăn ngay, sai là hỏng cả sự nghiệp.", "isFact": false },
+      { "text": "Bạn chưa thử đi phỏng vấn hoặc xem thị trường thực tế thế nào.", "isFact": true },
+      { "text": "Nghĩ kỹ thêm vài tháng nữa sẽ ra đáp án hoàn hảo.", "isFact": false }
+    ],
+    "mentalModelId": "mm_check_reality",
+    "simpleEssence": "Đừng ngồi đoán trong phòng kín. Thử sửa CV đi nói chuyện với 2-3 chỗ xem thực tế bên ngoài ra sao đã.",
+    "oneLineTakeaway": "Đi phỏng vấn thử đâu có bắt buộc phải nghỉ việc ngay, nhưng giúp đầu sáng ra liền.",
+    "gentleHumorNote": "Ngồi nghĩ trên ghế sofa không bao giờ cho ra dữ liệu mới, chỉ cho ra thêm đau đầu."
+  },
+  {
+    "id": "drill_12",
+    "title": "2 giờ sáng bỗng nhớ lại đủ thứ chuyện lo xa",
+    "category": "Cảm xúc",
+    "messyScenario": "Nằm mãi không ngủ được, đầu óc bắt đầu chạy hết chuyện này tới chuyện kia: tiền tiết kiệm chưa nhiều, ba mẹ ngày càng lớn tuổi, lỡ sang năm công ty cắt giảm thì sao... Càng nghĩ càng tỉnh táo và mệt lử.",
+    "statements": [
+      { "text": "Hiện tại là 2 giờ sáng và cơ thể bạn đang thiếu ngủ.", "isFact": true },
+      { "text": "Mình phải nghĩ ra kế hoạch cho 5 năm tới ngay đêm nay.", "isFact": false },
+      { "text": "Không có việc nào trong mấy chuyện đó giải quyết được vào lúc 2 giờ sáng.", "isFact": true },
+      { "text": "Tất cả kịch bản xấu nhất chắc chắn sẽ ập xuống cùng lúc.", "isFact": false }
+    ],
+    "mentalModelId": "mm_reverse",
+    "simpleEssence": "Lúc 2 giờ sáng não rất hay phóng đại nỗi lo. Ghi nhanh mấy ý đó ra giấy, hẹn sáng mai tỉnh táo tính tiếp.",
+    "oneLineTakeaway": "Đừng tin vào suy nghĩ của bản thân sau 11 giờ đêm.",
+    "gentleHumorNote": "Chưa từng có kế hoạch cuộc đời xuất sắc nào được sinh ra lúc 2 giờ sáng khi mắt mở thao láo."
+  },
+  {
+    "id": "drill_13",
+    "title": "Chờ mọi thứ hoàn hảo rồi mới bắt đầu",
+    "category": "Thói quen",
+    "messyScenario": "Bạn định tập viết blog hoặc quay vài clip chia sẻ kinh nghiệm làm việc. Nhưng cứ thấy micro chưa xịn, chữ viết chưa hay, ý tưởng chưa đủ độc đáo nên lần lữa cả nửa năm vẫn chưa đăng nổi bài đầu tiên.",
+    "statements": [
+      { "text": "Bạn chưa xuất bản sản phẩm đầu tiên nào.", "isFact": true },
+      { "text": "Bài đầu tiên mà không xuất sắc thì người ta sẽ cười chê.", "isFact": false },
+      { "text": "Ai làm giỏi bây giờ cũng từng có những bài đầu tiên rất bình thường.", "isFact": true },
+      { "text": "Đầu tư đủ đồ nghề xịn thì tự nhiên sẽ làm hay.", "isFact": false }
+    ],
+    "mentalModelId": "mm_beginner",
+    "simpleEssence": "Bài đầu tiên sinh ra để tập làm cho quen tay, không phải để đi thi giải thưởng. Cứ làm bản đơn giản nhất trước.",
+    "oneLineTakeaway": "Làm xong một bản 6 điểm còn hơn ôm mãi bản 10 điểm trong trí tưởng tượng.",
+    "gentleHumorNote": "Cầu toàn thực ra hay là tên gọi sang chảnh của... sự ngại bắt đầu."
+  },
+  {
+    "id": "drill_14",
+    "title": "Kẹt xe giữa trời nắng, ai cũng bấm còi inh ỏi",
+    "category": "Đời thường",
+    "messyScenario": "Chiều tan tầm kẹt cứng ở ngã tư, trời nóng hầm hập, xe phía sau cứ bóp còi liên tục dù phía trước không nhích nổi một phân. Bạn bực bội tới mức muốn quay lại cự cãi cho hả giận.",
+    "statements": [
+      { "text": "Đường đang kẹt và xe chưa đi được.", "isFact": true },
+      { "text": "Quay lại cãi nhau sẽ giúp đường thông nhanh hơn.", "isFact": false },
+      { "text": "Người bấm còi phía sau cũng đang nóng nảy và mất bình tĩnh.", "isFact": true },
+      { "text": "Hôm nay đúng là ngày xui xẻo nhất cuộc đời mình.", "isFact": false }
+    ],
+    "mentalModelId": "mm_my_business",
+    "simpleEssence": "Kẹt xe và tiếng còi không thuộc quyền kiểm soát của bạn. Bực thêm chỉ làm mình mệt chứ không đi nhanh hơn được giây nào.",
+    "oneLineTakeaway": "Mất 15 phút vì kẹt xe đã đủ phiền rồi, đừng mất thêm cả buổi tối vì cục tức.",
+    "gentleHumorNote": "Bấm còi lúc kẹt xe có tác dụng y như bấm nút thang máy 20 lần: hoàn toàn vô nghĩa nhưng nhiều người vẫn thích làm."
+  },
+  {
+    "id": "drill_15",
+    "title": "Được góp ý một câu, suy diễn thành bị ghét",
+    "category": "Công việc",
+    "messyScenario": "Đồng nghiệp góp ý: 'Đoạn này bạn viết hơi dài, cắt gọn lại cho khách dễ đọc nhé'. Bạn tự dưng chạnh lòng, thấy công sức mình bỏ ra không được ghi nhận và có cảm giác họ hay bắt bẻ mình.",
+    "statements": [
+      { "text": "Đồng nghiệp góp ý đoạn văn bản nên viết ngắn lại.", "isFact": true },
+      { "text": "Họ đang chê năng lực làm việc của mình.", "isFact": false },
+      { "text": "Lời góp ý nhắm vào bài viết, không nhắm vào con người bạn.", "isFact": true },
+      { "text": "Mình làm dở tệ nên mới bị sửa.", "isFact": false }
+    ],
+    "mentalModelId": "mm_simple_first",
+    "simpleEssence": "Tách mình ra khỏi sản phẩm. Góp ý để bài tốt hơn chứ không phải đánh giá giá trị của bạn.",
+    "oneLineTakeaway": "Sản phẩm có thể sửa, cái tôi thì đừng mang ra chịu đòn chung.",
+    "gentleHumorNote": "Nếu khách hàng đọc nhanh hiểu liền thì cả hai đều đỡ phải sửa đi sửa lại lần ba."
+  },
+  {
+    "id": "drill_16",
+    "title": "Bị cuốn vào cuộc tranh luận trên mạng",
+    "category": "Đời thường",
+    "messyScenario": "Thấy một bình luận rất vô lý dưới bài viết trên mạng xã hội, bạn ngứa tay gõ phản biện. Hai bên đôi co qua lại 15 bình luận, tim đập nhanh, tay run vì tức, mất đứt một tiếng đồng hồ buổi tối.",
+    "statements": [
+      { "text": "Một người xa lạ trên mạng có quan điểm khác bạn.", "isFact": true },
+      { "text": "Mình gõ thêm một đoạn thật sắc bén là họ sẽ nhận sai ngay.", "isFact": false },
+      { "text": "Bạn đang mất thời gian nghỉ ngơi cho một người không ảnh hưởng tới đời mình.", "isFact": true },
+      { "text": "Không trả lời lại là mình chịu thua.", "isFact": false }
+    ],
+    "mentalModelId": "mm_subtract",
+    "simpleEssence": "Tắt thông báo, đi uống ly nước. Bỏ qua một cuộc cãi vã vô bổ là thắng lớn nhất rồi.",
+    "oneLineTakeaway": "Chưa ai trên mạng đổi ý chỉ vì một bình luận dài 300 chữ của người lạ.",
+    "gentleHumorNote": "Người ta có quyền nói sai trên Internet, và bạn có quyền đi ngủ sớm."
+  },
+  {
+    "id": "drill_17",
+    "title": "Sợ hỏi lại vì ngại mang tiếng chậm hiểu",
+    "category": "Công việc",
+    "messyScenario": "Trong buổi giao việc, bạn chưa hiểu rõ yêu cầu của đối tác nhưng thấy ai cũng gật đầu nên bạn cũng gật theo cho đỡ quê. Về tới bàn ngồi loay hoay cả ngày làm sai hướng, tới lúc nộp lại phải làm lại từ đầu.",
+    "statements": [
+      { "text": "Bạn chưa nắm rõ một vài chi tiết trong yêu cầu.", "isFact": true },
+      { "text": "Hỏi lại là tự nhận mình dốt trước mặt mọi người.", "isFact": false },
+      { "text": "Làm sai rồi sửa tốn thời gian gấp 5 lần hỏi ngay lúc đầu.", "isFact": true },
+      { "text": "Ai trong phòng cũng hiểu hết rồi, chỉ có mỗi mình ngơ.", "isFact": false }
+    ],
+    "mentalModelId": "mm_beginner",
+    "simpleEssence": "Hỏi ngố 1 phút còn hơn làm sai 1 ngày. Thực ra nhiều người trong phòng cũng chưa hiểu nhưng ngại hỏi giống bạn đấy.",
+    "oneLineTakeaway": "Hỏi cho rõ là chuyên nghiệp, đoán bừa rồi làm sai mới mệt.",
+    "gentleHumorNote": "Mỗi lần bạn dám hỏi câu đơn giản, thường sẽ có ít nhất hai người ngồi cạnh thở phào thầm cảm ơn."
+  },
+  {
+    "id": "drill_18",
+    "title": "Cuối tuần nghỉ ngơi nhưng vẫn thấy tội lỗi",
+    "category": "Thói quen",
+    "messyScenario": "Thứ Bảy bạn không làm việc, chỉ ngủ nướng, đọc truyện tranh rồi đi uống cà phê. Tối về tự dưng thấy áy náy vì 'cả ngày chẳng làm được gì có ích trong khi người ta đang học hành cày cuốc'.",
+    "statements": [
+      { "text": "Cả tuần bạn đã đi làm và tiêu hao nhiều năng lượng.", "isFact": true },
+      { "text": "Nghỉ ngơi mà không tạo ra tiền hay kiến thức là lãng phí.", "isFact": false },
+      { "text": "Cơ thể và đầu óc cần nghỉ thật sự mới làm tiếp tuần sau được.", "isFact": true },
+      { "text": "Nghỉ một ngày là tụt hậu so với thiên hạ.", "isFact": false }
+    ],
+    "mentalModelId": "mm_from_scratch",
+    "simpleEssence": "Nghỉ ngơi là một phần của công việc, không phải kẻ thù của nó. Điện thoại còn phải cắm sạc nữa là người.",
+    "oneLineTakeaway": "Đã nghỉ thì nghỉ cho sướng, đừng vừa nghỉ vừa tự mắng mình.",
+    "gentleHumorNote": "Cứ thử không sạc điện thoại 3 ngày xem nó có 'năng suất' nổi không là biết liền."
+  },
+  {
+    "id": "drill_19",
+    "title": "Bực mình vì người khác không làm theo ý mình",
+    "category": "Mối quan hệ",
+    "messyScenario": "Đi du lịch chung với nhóm bạn, bạn lên lịch trình rất kỹ để đi được nhiều điểm đẹp. Nhưng tới nơi tụi bạn cứ ngủ nướng, la cà quán cà phê mãi chưa chịu đi, làm bạn bực dọc mất vui cả chuyến.",
+    "statements": [
+      { "text": "Bạn thích đi tham quan đủ điểm, bạn bè lại thích thư thả.", "isFact": true },
+      { "text": "Tụi nó không tôn trọng công sức lên lịch của mình.", "isFact": false },
+      { "text": "Mục đích chính của chuyến đi là để mọi người thấy vui.", "isFact": true },
+      { "text": "Không đi hết danh sách điểm check-in là chuyến đi thất bại.", "isFact": false }
+    ],
+    "mentalModelId": "mm_from_scratch",
+    "simpleEssence": "Đi chơi để vui chứ không phải để hoàn thành KPI. Ai thích đi thì đi trước, ai thích ngồi cà phê thì cứ ngồi.",
+    "oneLineTakeaway": "Lịch trình phục vụ con người, không phải con người chạy theo lịch trình.",
+    "gentleHumorNote": "Một ly cà phê ngồi cười ngặt nghẽo với bạn đôi khi nhớ lâu hơn 5 tấm ảnh đứng chen nhau chụp vội."
+  },
+  {
+    "id": "drill_20",
+    "title": "Lỡ một ngày bỏ tập, định bỏ luôn cả tháng",
+    "category": "Thói quen",
+    "messyScenario": "Bạn duy trì đi bộ buổi chiều được 10 ngày liên tiếp. Hôm nay trời mưa to cộng thêm tăng ca nên nghỉ một buổi. Nghĩ tới chuyện đứt chuỗi, bạn thấy cụt hứng và tính để sang tháng sau tập lại từ đầu.",
+    "statements": [
+      { "text": "Bạn đã tập đều được 10 ngày và chỉ nghỉ 1 ngày bất khả kháng.", "isFact": true },
+      { "text": "Đứt chuỗi rồi thì 10 ngày trước coi như bỏ sông bỏ bể.", "isFact": false },
+      { "text": "Ngày mai đi bộ lại bình thường là xong.", "isFact": true },
+      { "text": "Phải đợi đầu tháng mới có khí thế làm lại.", "isFact": false }
+    ],
+    "mentalModelId": "mm_simple_first",
+    "simpleEssence": "Nghỉ 1 ngày chỉ là nghỉ 1 ngày. Không nghỉ 2 ngày liên tiếp là bạn vẫn đang giữ thói quen rất tốt.",
+    "oneLineTakeaway": "Lỡ ăn một bữa quá tay đâu có nghĩa phải phá luôn cả tháng ăn lành mạnh.",
+    "gentleHumorNote": "Sức khỏe của bạn tính bằng tổng số ngày bạn vận động, chứ không chấm điểm chuỗi hoàn hảo đâu."
+  },
+  {
+    "id": "drill_21",
+    "title": "Phân vân mãi không biết chọn quán ăn hay món đồ nào",
+    "category": "Đời thường",
+    "messyScenario": "Định mua một cái tai nghe tầm trung, bạn xem 12 video review, đọc hàng trăm bình luận khen chê trái chiều suốt 3 tối liền. Càng xem càng rối, cuối cùng vẫn chưa mua được mà đầu thì ong ong.",
+    "statements": [
+      { "text": "Các mẫu tai nghe trong tầm giá này chất lượng khá sàn sàn nhau.", "isFact": true },
+      { "text": "Chọn nhầm mẫu kém hơn 5% là sai lầm nghiêm trọng.", "isFact": false },
+      { "text": "Thời gian bỏ ra so sánh đang tốn công hơn cả giá trị chênh lệch.", "isFact": true },
+      { "text": "Xem thêm vài chục bài review nữa sẽ tìm ra cái hoàn hảo nhất.", "isFact": false }
+    ],
+    "mentalModelId": "mm_main_thing",
+    "simpleEssence": "Đặt đúng 2 tiêu chí quan trọng nhất (vd: đeo êm + vừa túi tiền). Cái nào đạt cả 2 thì chốt luôn.",
+    "oneLineTakeaway": "Với mấy quyết định đổi lại được, chọn cái 'đủ tốt' nhanh còn lời hơn chọn cái 'hoàn hảo' chậm.",
+    "gentleHumorNote": "Mua về nghe 3 ngày là bạn quên mất hai mẫu kia tên gì luôn rồi."
+  },
+  {
+    "id": "drill_22",
+    "title": "Cố giải thích để ai cũng hiểu và đồng tình với mình",
+    "category": "Giao tiếp",
+    "messyScenario": "Bạn chọn một hướng sống hơi khác số đông (như chuyển về tỉnh sống hoặc không thích tụ tập ồn ào). Mỗi lần gặp họ hàng hay người quen thắc mắc, bạn lại cố giải thích cặn kẽ để họ gật gù công nhận, nói xong thấy kiệt sức.",
+    "statements": [
+      { "text": "Mỗi thế hệ có một quan điểm sống khác nhau.", "isFact": true },
+      { "text": "Mình phải thuyết phục được tất cả mọi người thì lựa chọn mới đúng.", "isFact": false },
+      { "text": "Bạn là người trực tiếp sống cuộc đời đó mỗi ngày.", "isFact": true },
+      { "text": "Họ hỏi nhiều nghĩa là họ muốn can thiệp phá hỏng kế hoạch của mình.", "isFact": false }
+    ],
+    "mentalModelId": "mm_my_business",
+    "simpleEssence": "Cười nhẹ, trả lời ngắn gọn, không cần mở phiên tòa bào chữa cho lựa chọn của mình.",
+    "oneLineTakeaway": "Sống ổn là câu trả lời tốt nhất, khỏi cần thuyết trình dài dòng.",
+    "gentleHumorNote": "Nhiều khi cô chú hỏi vậy chỉ để bắt chuyện thôi, kiểu giống hỏi 'nay trời nóng quá ha'."
+  },
+  {
+    "id": "drill_23",
+    "title": "Sợ mất mặt khi nhận mình sai",
+    "category": "Giao tiếp",
+    "messyScenario": "Giữa lúc tranh luận với đồng nghiệp về một cách làm, bạn chợt nhận ra ý của họ thực sự hợp lý hơn. Nhưng vì lỡ bảo vệ ý mình khá căng lúc đầu, bạn ngại xuống nước nên vẫn cố cãi chày cãi cối thêm.",
+    "statements": [
+      { "text": "Cách làm của đồng nghiệp có điểm hợp lý hơn.", "isFact": true },
+      { "text": "Nhận sai trước mặt người khác là yếu thế và mất uy tín.", "isFact": false },
+      { "text": "Cố cãi cho thắng sẽ khiến cả nhóm chọn phương án dở hơn.", "isFact": true },
+      { "text": "Người giỏi thì không bao giờ được đổi ý.", "isFact": false }
+    ],
+    "mentalModelId": "mm_beginner",
+    "simpleEssence": "Nói thẳng: 'Ờ ha, cách bạn hợp lý hơn đấy, làm theo cách bạn đi'. Người ta còn nể bạn hơn nữa.",
+    "oneLineTakeaway": "Mục tiêu là tìm ra cách đúng, không phải chứng minh mình đúng.",
+    "gentleHumorNote": "Dám nhận sai nhanh là một kỹ năng cực ngầu, tiếc là ai cũng hay tiếc cái tôi nên ít dùng."
+  },
+  {
+    "id": "drill_24",
+    "title": "Ôm đồm hết mọi việc vì sợ người khác làm không vừa ý",
+    "category": "Công việc",
+    "messyScenario": "Làm việc nhóm nhưng bạn cứ thấy người khác làm chậm hoặc không kỹ bằng mình, thế là bạn nhận làm luôn phần của họ. Cuối cùng bạn thức khuya mệt phờ, trong khi vừa làm vừa bực tụi kia ỷ lại.",
+    "statements": [
+      { "text": "Bạn tự nhận thêm phần việc của người khác.", "isFact": true },
+      { "text": "Chỉ có mình làm thì việc mới ra hồn được.", "isFact": false },
+      { "text": "Bạn đang vừa mệt vừa sinh ra khó chịu với đồng đội.", "isFact": true },
+      { "text": "Giao việc cho họ làm ở mức 8/10 là không thể chấp nhận.", "isFact": false }
+    ],
+    "mentalModelId": "mm_subtract",
+    "simpleEssence": "Chấp nhận người khác làm khác cách mình một chút miễn đạt kết quả. Bớt ôm lại để ai cũng có trách nhiệm phần mình.",
+    "oneLineTakeaway": "Để người khác làm đạt 8 điểm còn hơn mình tự gánh hết tới mức gục.",
+    "gentleHumorNote": "Không ai phong huân chương cho người mệt nhất văn phòng đâu."
+  },
+  {
+    "id": "drill_25",
+    "title": "Hối hận mãi một quyết định từ hai năm trước",
+    "category": "Cảm xúc",
+    "messyScenario": "Thỉnh thoảng bạn lại nghĩ: 'Giá mà hồi đó mình chọn ngành kia / mua mảnh đất đó / không quen người cũ thì bây giờ đã khác rồi'. Nghĩ xong cả buổi chán nản mà thực tại vẫn y nguyên.",
+    "statements": [
+      { "text": "Thời điểm đó bạn đã chọn dựa trên thông tin mình có lúc ấy.", "isFact": true },
+      { "text": "Lẽ ra hồi đó mình phải nhìn thấu tương lai như bây giờ.", "isFact": false },
+      { "text": "Hiện tại không quay lại sửa quá khứ được, chỉ chọn được bước tiếp theo.", "isFact": true },
+      { "text": "Một lựa chọn chưa tối ưu đã định đoạt hỏng cả phần đời còn lại.", "isFact": false }
+    ],
+    "mentalModelId": "mm_my_business",
+    "simpleEssence": "Đừng lấy bài giải của hôm nay để chấm điểm bài thi của hai năm trước. Rút ra một kinh nghiệm rồi đi tiếp.",
+    "oneLineTakeaway": "Nhìn kính chiếu hậu để tránh đụng xe, chứ không phải để lái xe đi lùi.",
+    "gentleHumorNote": "Nếu ai cũng biết trước tương lai thì giờ cả thế giới trúng Vietlott hết rồi."
+  },
+  {
+    "id": "drill_26",
+    "title": "Đọc tin tức tiêu cực đầy màn hình rồi thấy bất an",
+    "category": "Đời thường",
+    "messyScenario": "Sáng mở mắt ra bạn lướt tin tức thấy đủ chuyện tai nạn, lừa đảo, sa thải, xung đột khắp nơi. Chưa kịp đánh răng đã thấy lòng nặng trĩu, cảm giác thế giới này sắp toang tới nơi.",
+    "statements": [
+      { "text": "Tin tức thường ưu tiên đưa những chuyện giật gân và tiêu cực.", "isFact": true },
+      { "text": "Xung quanh mình lúc nào cũng đầy rẫy nguy hiểm ngay trước cửa.", "isFact": false },
+      { "text": "Hàng triệu chuyện bình yên tử tế diễn ra mỗi ngày không bao giờ lên báo.", "isFact": true },
+      { "text": "Phải đọc hết mọi tin xấu mỗi giờ mới gọi là người hiểu biết.", "isFact": false }
+    ],
+    "mentalModelId": "mm_subtract",
+    "simpleEssence": "Chọn lọc giờ đọc tin (vd: 15 phút buổi trưa). Bớt nạp tin giật gân buổi sáng là đầu nhẹ hẳn.",
+    "oneLineTakeaway": "Không có tờ báo nào giật tít: 'Hôm nay 99% chuyến bay hạ cánh an toàn'.",
+    "gentleHumorNote": "Mở mắt ra đọc tin xấu cũng giống vừa ngủ dậy đã uống nguyên ly cà phê đắng ngắt lúc bụng đói."
+  },
+  {
+    "id": "drill_27",
+    "title": "Muốn cải thiện quá nhiều thứ trong mối quan hệ cùng lúc",
+    "category": "Mối quan hệ",
+    "messyScenario": "Bạn thấy gần đây hai vợ chồng (hoặc hai người yêu nhau) ít nói chuyện như xưa. Trong đầu bạn có cả tá thứ muốn góp ý: bớt bấm điện thoại, chia việc nhà rõ hơn, cuối tuần đi chơi nhiều hơn... Nghĩ tới cảnh nói ra sợ lại cãi nhau nên thôi, giữ trong bụng ấm ức.",
+    "statements": [
+      { "text": "Hai người đang ít thời gian trò chuyện với nhau hơn trước.", "isFact": true },
+      { "text": "Phải đem cả danh sách 10 lỗi ra nói một lần cho dứt điểm.", "isFact": false },
+      { "text": "Chọn một chuyện nhỏ nói nhẹ nhàng dễ được lắng nghe hơn nhiều.", "isFact": true },
+      { "text": "Người kia phải tự hiểu chứ mình không cần nói.", "isFact": false }
+    ],
+    "mentalModelId": "mm_reverse",
+    "simpleEssence": "Đừng trút cả sớ dài. Chọn đúng 1 điều nhỏ dễ làm nhất: 'Tối nay ăn cơm tụi mình cất điện thoại 30 phút nói chuyện nha'.",
+    "oneLineTakeaway": "Muốn đối phương lắng nghe thì đừng mở đầu bằng giọng thẩm vấn.",
+    "gentleHumorNote": "Không ai có khả năng đọc suy nghĩ cả, kể cả người yêu nhau 10 năm."
+  },
+  {
+    "id": "drill_28",
+    "title": "Nghe người khác than vãn xong tự dưng mệt lây",
+    "category": "Mối quan hệ",
+    "messyScenario": "Một người bạn gọi điện than phiền cả tiếng về công ty và người yêu. Bạn cố đưa ra đủ lời khuyên giải pháp nhưng bạn ấy cứ 'nhưng mà...' rồi lại than tiếp. Cúp máy xong bạn thấy kiệt sức và hơi bực.",
+    "statements": [
+      { "text": "Người bạn đang muốn xả bức xúc chứ chưa hẳn muốn tìm giải pháp.", "isFact": true },
+      { "text": "Mình có trách nhiệm phải giải quyết bằng được vấn đề cho họ.", "isFact": false },
+      { "text": "Bạn có thể lắng nghe vừa đủ và kết thúc cuộc gọi lịch sự khi mệt.", "isFact": true },
+      { "text": "Không giải quyết được giúp họ là mình làm bạn chưa tốt.", "isFact": false }
+    ],
+    "mentalModelId": "mm_check_reality",
+    "simpleEssence": "Hỏi thẳng một câu: 'Bạn muốn mình nghe bạn xả thôi, hay muốn cùng nghĩ cách giải quyết?'. Khỏe cho cả hai.",
+    "oneLineTakeaway": "Đôi khi làm bạn tốt chỉ cần nghe 15 phút và nói 'Nghe mệt thật ha', không cần làm cố vấn.",
+    "gentleHumorNote": "Đưa giải pháp cho người đang muốn than vãn cũng giống mang sách dạy bơi ra giảng cho người đang sặc nước."
+  },
+  {
+    "id": "drill_29",
+    "title": "Sợ bắt đầu học kỹ năng mới vì nghĩ mình đã lớn tuổi",
+    "category": "Thói quen",
+    "messyScenario": "Bạn muốn học đàn, học bơi hoặc học một kỹ năng nghề mới, nhưng nhìn quanh toàn các bạn trẻ hơn làm rất nhanh nên ngại, nghĩ 'tầm tuổi này học tới bao giờ mới giỏi'.",
+    "statements": [
+      { "text": "Bạn thấy hứng thú với kỹ năng mới này.", "isFact": true },
+      { "text": "Học mà không thành chuyên gia thì học làm gì.", "isFact": false },
+      { "text": "Một năm nữa kiểu gì bạn cũng lớn thêm 1 tuổi, khác nhau ở chỗ có biết thêm thứ mới hay không.", "isFact": true },
+      { "text": "Lớn tuổi rồi thì não không học thêm được nữa.", "isFact": false }
+    ],
+    "mentalModelId": "mm_time_zoom",
+    "simpleEssence": "Học cho vui, cho bản thân biết thêm một thứ hay ho, đâu cần đi thi Olympic.",
+    "oneLineTakeaway": "Thời điểm tốt nhất để bắt đầu là 5 năm trước. Thời điểm tốt thứ hai là chiều nay.",
+    "gentleHumorNote": "Bơi ếch chậm rì rì nhưng vẫn nổi được trên nước đã vui hơn ngồi trên bờ nhìn rồi."
+  },
+  {
+    "id": "drill_30",
+    "title": "Ngày xui xẻo nối tiếp từ sáng tới trưa",
+    "category": "Đời thường",
+    "messyScenario": "Sáng dậy đổ ly cà phê ra áo, ra đường dính mưa ướt giày, tới công ty quên mang sạc laptop. Bạn chán nản nghĩ 'thôi hôm nay coi như bỏ đi, làm gì cũng xui'.",
+    "statements": [
+      { "text": "Ba sự cố lặt vặt vừa xảy ra liên tiếp buổi sáng.", "isFact": true },
+      { "text": "Cả ngày hôm nay chắc chắn sẽ tiếp tục tồi tệ tới tối.", "isFact": false },
+      { "text": "Buổi chiều vẫn còn nguyên và chẳng liên quan gì tới ly cà phê buổi sáng.", "isFact": true },
+      { "text": "Xui ba lần là dấu hiệu vũ trụ cảnh báo gì đó.", "isFact": false }
+    ],
+    "mentalModelId": "mm_simple_first",
+    "simpleEssence": "Mấy chuyện lặt vặt tình cờ xảy ra cùng buổi sáng thôi, không có lời nguyền nào cả. Ăn bữa trưa ngon là bấm nút làm lại ngày mới.",
+    "oneLineTakeaway": "Đổ một ly cà phê thì lau đi, đừng đổ luôn cả ngày còn lại theo nó.",
+    "gentleHumorNote": "Chẳng may xui hết phần buổi sáng rồi, biết đâu buổi chiều lại tới lượt hên."
+  }
+]
