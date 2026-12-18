@@ -244,7 +244,7 @@ fun JournalScreen(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Nhấn giữ màn hình chính điện thoại → chọn Widget → tìm “Đơn Giản” để hiện 1 câu ngắn mỗi ngày ngay ngoài màn hình.",
+                    text = "Nhấn giữ màn hình chính điện thoại → chọn Widget → tìm “Giản” để hiện 1 câu ngắn mỗi ngày ngay ngoài màn hình.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -37,7 +37,7 @@ class DailyLineWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val repo = AssetContentRepository(context)
         val item = repo.getPhilosophyForDate(LocalDate.now())
-        val title = item?.title ?: "Đơn Giản"
+        val title = item?.title ?: "Giản"
         val line = item?.takeaway ?: "Hôm nay cứ làm gọn từng việc một."
 
         provideContent {
@@ -86,7 +86,7 @@ private fun DailyLineWidgetContent(
             verticalAlignment = Alignment.Vertical.CenterVertically
         ) {
             Text(
-                text = "Đơn Giản · $title",
+                text = "Giản · $title",
                 style = TextStyle(
                     color = titleColor,
                     fontSize = 12.sp,
